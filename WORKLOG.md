@@ -1,5 +1,15 @@
 # Social Studies Quiz — Work & Decision Log
 
+## Grade 6 Social Studies — Chapter 2: Ancient Egypt & Kush (Study Entry Research Phase)
+
+- Quiz ID: `social-ch2-ancient-egypt`; configured with 38 research items in Study Entry mode (`sections: ['study']`).
+- Content extracted from study guide: 20 vocabulary terms (Hieroglyphics, Dynasty, Papyrus, Cataract, Delta, Mummy, Deity, Pharaoh, Pyramid, Embalming, Hatshepsut, Tribute, Thebes, Incense, Tutankhamen, Piye, Savanna, Meroe, Napata, Nubia) and 18 conceptual/short-answer research questions (Nile flooding/flow/barriers/gifts/silt, willingly serving pharaoh, subjects studied, Great Pyramid at Giza, moving stone blocks, embalming/preservation, family life, chief god, mummification god, reasons for mummies, crying at funerals, weighing of the heart, Amenhotep/Akhenaten religion, New Kingdom temple builders, fall of empire, Napata trade location, Egyptian vs Kushite pyramids, 5 social classes).
+- Parker enters definitions and answers directly into the phone via Study Entry mode. Answers persist in `localStorage` and sync to Azure Blob Storage under `questions-social-ch2-ancient-egypt.json`.
+- Parent Mode displays Parker's submitted answers in the Answer Key tab for parent review.
+- Once Parker completes his research, the answers will be reviewed and promoted into full Vocabulary, Matching, and Multiple Choice quiz sections.
+- Active quiz switched to `social-ch2-ancient-egypt`; visible quizzes include `social-ch2-ancient-egypt`, `social-ch1-early-humans-mesopotamia`, and `earth-science-metric-density`.
+- Verification: 256 unit tests pass, 80 integration checks pass in headless Chromium, backend persistence tests pass.
+
 ## Grade 6 Social Studies — Chapter 1: Early Humans & Mesopotamia
 
 - Quiz ID: `social-ch1-early-humans-mesopotamia`; 21 vocabulary entries, 8 Sumer social-class matching items, 57 multiple-choice questions. Modes: vocabulary, matching, MC only; no game quiz or formula hints.

@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const chromeBin = process.env.CHROME_BIN;
 if (!chromeBin) throw new Error('Set CHROME_BIN to an installed Chromium/Chrome executable.');
-const profile = await mkdtemp(resolve(tmpdir(), 'socialtest-browser-'));
+const profile = await mkdtemp(resolve('/tmp', 'socialtest-browser-'));
 const baseline = execFileSync('git', ['show', 'HEAD:index.html'], { cwd: root });
 const apiRequests = [];
 // Explicit local API fixture for offline/retry tests, never production data.
@@ -260,6 +260,15 @@ try {
   assertions.push('All Social Studies modes persist correct cloud totals');
   assert.equal(fixtureHistory.get('earth-science-metric-density').length,3);
   assertions.push('Social Studies results do not alter Earth Science history');
+  // Grade 6 Ancient Egypt Study Entry Mode tests
+  await check('Ancient Egypt quiz is registered with 38 study items', `SOCIAL_EGYPT_QUIZ.grade===6 && SOCIAL_EGYPT_QUIZ.study.length===38 && JSON.stringify(SOCIAL_EGYPT_QUIZ.sections)===JSON.stringify(['study'])`);
+  await evaluate(`switchQuiz('social-ch2-ancient-egypt'); showScreen('study')`);
+  await check('Study entry renders textarea and prompt', `document.getElementById('study-entry-content').innerText.includes('Hieroglyphics') && !!document.getElementById('study-answer-input')`);
+  await evaluate(`document.getElementById('study-answer-input').value = 'Ancient Egyptian picture writing system'; studyNavigate(1);`);
+  await check('Study answer persists to studyAnswers map', `studyAnswers['v01'] === 'Ancient Egyptian picture writing system'`);
+  await evaluate(`showScreen('home')`);
+  await check('Home screen displays Study Entry progress tracker', `document.getElementById('home-progress').innerText.includes('Study Entry')`);
+
   assert.equal(runtimeErrors.length,0,JSON.stringify(runtimeErrors));
   assertions.push('No browser exceptions through both complete quizzes');
   console.log(JSON.stringify({integrationChecksPassed:assertions.length,checks:assertions,legacyTests:legacy.total},null,2));
