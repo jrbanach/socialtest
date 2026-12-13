@@ -3152,6 +3152,214 @@ const SOCIAL_CH1_QUIZ = {
   "enemies": null
 };
 
+// Grade 6 Chapter 2: Ancient Egypt & Kush (Study Entry Mode for Parker's research)
+const SOCIAL_EGYPT_QUIZ = {
+  "id": "social-ch2-ancient-egypt",
+  "subject": "Social Studies",
+  "title": "Chapter 2 — Ancient Egypt & Kush",
+  "grade": 6,
+  "sections": [
+    "study"
+  ],
+  "study": [
+    {
+      "id": "v01",
+      "type": "vocab",
+      "prompt": "Hieroglyphics"
+    },
+    {
+      "id": "v02",
+      "type": "vocab",
+      "prompt": "Dynasty"
+    },
+    {
+      "id": "v03",
+      "type": "vocab",
+      "prompt": "Papyrus"
+    },
+    {
+      "id": "v04",
+      "type": "vocab",
+      "prompt": "Cataract"
+    },
+    {
+      "id": "v05",
+      "type": "vocab",
+      "prompt": "Delta"
+    },
+    {
+      "id": "v06",
+      "type": "vocab",
+      "prompt": "Mummy"
+    },
+    {
+      "id": "v07",
+      "type": "vocab",
+      "prompt": "Deity"
+    },
+    {
+      "id": "v08",
+      "type": "vocab",
+      "prompt": "Pharaoh"
+    },
+    {
+      "id": "v09",
+      "type": "vocab",
+      "prompt": "Pyramid"
+    },
+    {
+      "id": "v10",
+      "type": "vocab",
+      "prompt": "Embalming"
+    },
+    {
+      "id": "v11",
+      "type": "vocab",
+      "prompt": "Hatshepsut"
+    },
+    {
+      "id": "v12",
+      "type": "vocab",
+      "prompt": "Tribute"
+    },
+    {
+      "id": "v13",
+      "type": "vocab",
+      "prompt": "Thebes"
+    },
+    {
+      "id": "v14",
+      "type": "vocab",
+      "prompt": "Incense"
+    },
+    {
+      "id": "v15",
+      "type": "vocab",
+      "prompt": "Tutankhamen"
+    },
+    {
+      "id": "v16",
+      "type": "vocab",
+      "prompt": "Piye"
+    },
+    {
+      "id": "v17",
+      "type": "vocab",
+      "prompt": "Savanna"
+    },
+    {
+      "id": "v18",
+      "type": "vocab",
+      "prompt": "Meroe"
+    },
+    {
+      "id": "v19",
+      "type": "vocab",
+      "prompt": "Napata"
+    },
+    {
+      "id": "v20",
+      "type": "vocab",
+      "prompt": "Nubia"
+    },
+    {
+      "id": "q01",
+      "type": "knowledge",
+      "prompt": "Nile River Review: Why did the Nile River flood every year, which way does it flow, what were the natural barriers that protected Egypt, what were the gifts of the Nile, and what is silt?"
+    },
+    {
+      "id": "q02",
+      "type": "short-answer",
+      "prompt": "Why did the Egyptians willingly serve their pharaoh?"
+    },
+    {
+      "id": "q03",
+      "type": "short-answer",
+      "prompt": "What did the Egyptians study?"
+    },
+    {
+      "id": "q04",
+      "type": "short-answer",
+      "prompt": "Who was the Great Pyramid at Giza built for?"
+    },
+    {
+      "id": "q05",
+      "type": "short-answer",
+      "prompt": "How were the heavy stone blocks for the pyramids moved?"
+    },
+    {
+      "id": "q06",
+      "type": "short-answer",
+      "prompt": "How did Egyptians prevent dead bodies from decaying?"
+    },
+    {
+      "id": "q07",
+      "type": "short-answer",
+      "prompt": "Where did Egyptian families spend a lot of time?"
+    },
+    {
+      "id": "q08",
+      "type": "short-answer",
+      "prompt": "Who was the Chief God of the Egyptians?"
+    },
+    {
+      "id": "q09",
+      "type": "short-answer",
+      "prompt": "Who was the Egyptian God of mummification?"
+    },
+    {
+      "id": "q10",
+      "type": "short-answer",
+      "prompt": "Why did Egyptians make mummies?"
+    },
+    {
+      "id": "q11",
+      "type": "short-answer",
+      "prompt": "Why were people hired to cry at funerals in Ancient Egypt?"
+    },
+    {
+      "id": "q12",
+      "type": "short-answer",
+      "prompt": "What was the weighing of the heart ceremony?"
+    },
+    {
+      "id": "q13",
+      "type": "short-answer",
+      "prompt": "Who tried to give Egypt a new religion, what did Amenhotep change his name to, and why was he a poor ruler?"
+    },
+    {
+      "id": "q14",
+      "type": "short-answer",
+      "prompt": "Who built new temples during the New Kingdom (including Hatshepsut and Tutankhamen)?"
+    },
+    {
+      "id": "q15",
+      "type": "short-answer",
+      "prompt": "What was the main reason for the fall of the Egyptian Empire?"
+    },
+    {
+      "id": "q16",
+      "type": "short-answer",
+      "prompt": "Why was Napata a good location for trading?"
+    },
+    {
+      "id": "q17",
+      "type": "short-answer",
+      "prompt": "Compare Egyptian Pyramids to Kushite Pyramids (how were they similar or different)?"
+    },
+    {
+      "id": "q18",
+      "type": "short-answer",
+      "prompt": "What are the 5 Social Classes of Ancient Egypt?"
+    }
+  ],
+  "vocab": [],
+  "mc": [],
+  "matching": null,
+  "jeopardy": [],
+  "enemies": null
+};
+
 const QUIZ_REGISTRY = [
   {
     id: 'colonial-america-ch5-6',
@@ -3412,7 +3620,8 @@ const QUIZ_REGISTRY = [
     enemies: null
   },
   METRIC_DENSITY_QUIZ,
-  SOCIAL_CH1_QUIZ
+  SOCIAL_CH1_QUIZ,
+  SOCIAL_EGYPT_QUIZ
 ];
 
 // Active quiz — all engine code reads from this.
@@ -3435,7 +3644,8 @@ function getQuizDefaults(quizId) {
     mc: JSON.parse(JSON.stringify(quiz ? quiz.mc || [] : DEFAULT_MC)),
     jeopardy: JSON.parse(JSON.stringify(quiz ? quiz.jeopardy || [] : DEFAULT_JEOPARDY)),
     rockcycle: normalizeRockCycleItems(JSON.parse(JSON.stringify(quiz ? quiz.rockcycle || [] : []))),
-    matching: JSON.parse(JSON.stringify(quiz ? quiz.matching || null : null))
+    matching: JSON.parse(JSON.stringify(quiz ? quiz.matching || null : null)),
+    study: JSON.parse(JSON.stringify(quiz ? quiz.study || [] : []))
   };
 }
 
@@ -3477,6 +3687,7 @@ function switchQuiz(quizId) {
   jeopardyData = defaults.jeopardy;
   rockcycleData = defaults.rockcycle;
   matchingData = defaults.matching;
+  studyData = defaults.study;
 
   // Reset all quiz state
   vocabAnswers = {}; vocabResults = null; vocabRetryOnly = [];
@@ -4012,7 +4223,7 @@ async function loadData() {
     const r = await fetch(API_URL + '/questions' + quizParam, { cache: 'no-store' });
     if (r.ok) {
       const d = await r.json();
-      const hasData = d.vocab && d.vocab.length > 0;
+      const hasData = (d.vocab && d.vocab.length > 0) || (d.study && d.study.length > 0);
       vocabData = (hasData ? d.vocab : null) || (activeQuiz ? activeQuiz.vocab : DEFAULT_VOCAB) || [];
       mcData = (hasData ? d.mc : null) || (activeQuiz ? activeQuiz.mc : DEFAULT_MC) || [];
       jeopardyData = (hasData ? d.jeopardy : null) || (activeQuiz ? activeQuiz.jeopardy : DEFAULT_JEOPARDY) || [];
@@ -7716,6 +7927,7 @@ let parentEditVocab = [];
 let parentEditMC = [];
 let parentEditJeopardy = [];
 let parentEditRockCycle = [];
+let parentEditStudy = [];
 
 /** Get the quiz currently being edited in parent mode. */
 function getParentEditingQuiz() {
@@ -7731,11 +7943,12 @@ async function loadParentEditQuiz(quizId) {
     const r = await fetch(API_URL + '/questions?quiz=' + quizId, { cache: 'no-store' });
     if (r.ok) {
       const d = await r.json();
-      if (d.vocab && d.vocab.length > 0) {
-        parentEditVocab = d.vocab;
+      if ((d.vocab && d.vocab.length > 0) || (d.study && d.study.length > 0)) {
+        parentEditVocab = d.vocab || [];
         parentEditMC = d.mc || [];
         parentEditJeopardy = d.jeopardy || [];
         parentEditRockCycle = normalizeRockCycleItems(d.rockcycle || JSON.parse(JSON.stringify(quiz.rockcycle || [])));
+        parentEditStudy = d.study || (quiz.study || []);
         return;
       }
     }
@@ -7746,17 +7959,19 @@ async function loadParentEditQuiz(quizId) {
   parentEditMC = defaults.mc;
   parentEditJeopardy = defaults.jeopardy;
   parentEditRockCycle = defaults.rockcycle;
+  parentEditStudy = defaults.study || (quiz.study || []);
 }
 
 /** Save parent-edited quiz data to the correct quiz blob. */
 async function saveParentEditData() {
-  const payload = { vocab: parentEditVocab, mc: parentEditMC, jeopardy: parentEditJeopardy, rockcycle: parentEditRockCycle, matching: matchingData || null };
+  const payload = { vocab: parentEditVocab, mc: parentEditMC, jeopardy: parentEditJeopardy, rockcycle: parentEditRockCycle, matching: matchingData || null, study: parentEditStudy || [] };
   // If editing the active quiz, also update the live data
   if (parentEditingQuizId === activeQuiz.id) {
     vocabData = parentEditVocab;
     mcData = parentEditMC;
     jeopardyData = parentEditJeopardy;
     rockcycleData = parentEditRockCycle;
+    studyData = parentEditStudy;
   }
   localStorage.setItem(getDataKeyForQuiz(parentEditingQuizId), JSON.stringify(payload));
   try {
@@ -7953,6 +8168,19 @@ async function renderAnswerKey() {
       <span class="correct-answer">✓ ${esc(q.choices[q.correct])}</span>
     </div>`;
   });
+
+  const activeQuizObj = QUIZ_REGISTRY.find(q => q.id === (parentEditingQuizId || activeQuiz.id));
+  const studyItems = (activeQuizObj && activeQuizObj.study) || [];
+  if (studyItems.length > 0) {
+    html += '<h3 style="margin-top:20px;">📝 Research & Study Entry Answers</h3>';
+    studyItems.forEach((item, i) => {
+      const savedAns = (studyAnswers && studyAnswers[item.id]) || '';
+      html += `<div class="answer-key-item" style="margin-bottom:8px;">
+        <strong>${i + 1}. [${esc(item.type)}] ${esc(item.prompt)}</strong><br>
+        <span style="color:#2a5aa0; font-size:0.95rem;">${savedAns ? esc(savedAns) : '<em style="color:#888;">(Not answered yet by student)</em>'}</span>
+      </div>`;
+    });
+  }
   el.innerHTML = html;
 }
 function switchAnswerKeyQuiz(quizId) { parentEditingQuizId = quizId; renderAnswerKey(); }
@@ -8003,10 +8231,25 @@ async function renderEditPanel() {
     });
   }
 
+  if (parentEditStudy && parentEditStudy.length > 0) {
+    html += '<h3 style="margin-top:20px;">📝 Edit Study Prompts</h3>';
+    parentEditStudy.forEach((item, i) => {
+      html += `<div class="edit-group">
+        <label>Prompt ${i + 1} (${esc(item.type)})</label>
+        <textarea onchange="editParentStudy(${i}, 'prompt', this.value)">${esc(item.prompt)}</textarea>
+      </div>`;
+    });
+  }
+
   html += `<button class="btn btn-danger btn-block" style="margin-top:16px;" onclick="resetToDefaults()">🔄 Reset All to Defaults</button>`;
   el.innerHTML = html;
 }
 function switchEditQuiz(quizId) { parentEditingQuizId = quizId; renderEditPanel(); }
+
+function editParentStudy(i, field, value) {
+  parentEditStudy[i][field] = value;
+  saveParentEditData();
+}
 
 function editParentVocab(i, field, value) {
   parentEditVocab[i][field] = value;
