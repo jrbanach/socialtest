@@ -134,7 +134,7 @@ try {
   ` });
   await goto('/baseline.html');
   await waitFor('typeof QUIZ_REGISTRY !== "undefined" && document.getElementById("quiz-subject-header").textContent.length > 0');
-  const oldQuizzes = await evaluate("JSON.stringify(QUIZ_REGISTRY.filter(q=>q.id!=='earth-science-metric-density'))");
+  const oldQuizzes = await evaluate("JSON.stringify(QUIZ_REGISTRY.filter(q=>q.id!=='earth-science-metric-density'&&q.id!=='social-ch2-ancient-egypt'))");
   const oldHistory = await evaluate('localStorage.getItem("socialtest_history")');
   await goto('/index.html');
   await waitFor('typeof METRIC_DENSITY_QUIZ !== "undefined" && document.getElementById("quiz-subject-header").textContent.length > 0');
@@ -261,7 +261,7 @@ try {
   assert.equal(fixtureHistory.get('earth-science-metric-density').length,3);
   assertions.push('Social Studies results do not alter Earth Science history');
   // Grade 6 Ancient Egypt Study Entry Mode tests
-  await check('Ancient Egypt quiz is registered with 38 study items', `SOCIAL_EGYPT_QUIZ.grade===6 && SOCIAL_EGYPT_QUIZ.study.length===38 && JSON.stringify(SOCIAL_EGYPT_QUIZ.sections)===JSON.stringify(['study'])`);
+  await check('Ancient Egypt quiz is registered with 38 study items', `SOCIAL_EGYPT_QUIZ.grade===6 && SOCIAL_EGYPT_QUIZ.study.length===38 && SOCIAL_EGYPT_QUIZ.vocab.length===20 && SOCIAL_EGYPT_QUIZ.mc.length===38 && SOCIAL_EGYPT_QUIZ.study.every(x=>x.answer) && JSON.stringify(SOCIAL_EGYPT_QUIZ.sections)===JSON.stringify(['vocab','mc','study'])`);
   await evaluate(`switchQuiz('social-ch2-ancient-egypt'); showScreen('study')`);
   await check('Study entry renders textarea and prompt', `document.getElementById('study-entry-content').innerText.includes('Hieroglyphics') && !!document.getElementById('study-answer-input')`);
   await evaluate(`document.getElementById('study-answer-input').value = 'Ancient Egyptian picture writing system'; studyNavigate(1);`);
