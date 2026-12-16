@@ -134,7 +134,7 @@ try {
   ` });
   await goto('/baseline.html');
   await waitFor('typeof QUIZ_REGISTRY !== "undefined" && document.getElementById("quiz-subject-header").textContent.length > 0');
-  const oldQuizzes = await evaluate("JSON.stringify(QUIZ_REGISTRY.filter(q=>q.id!=='earth-science-metric-density'&&q.id!=='social-ch2-ancient-egypt'))");
+  const oldQuizzes = await evaluate("JSON.stringify(QUIZ_REGISTRY.filter(q=>q.id!=='earth-science-metric-density'&&q.id!=='social-ch2-ancient-egypt'&&q.id!=='earth-science-moon'))");
   const oldHistory = await evaluate('localStorage.getItem("socialtest_history")');
   await goto('/index.html');
   await waitFor('typeof METRIC_DENSITY_QUIZ !== "undefined" && document.getElementById("quiz-subject-header").textContent.length > 0');
@@ -260,6 +260,11 @@ try {
   assertions.push('All Social Studies modes persist correct cloud totals');
   assert.equal(fixtureHistory.get('earth-science-metric-density').length,3);
   assertions.push('Social Studies results do not alter Earth Science history');
+  // Moon quiz
+  await check('Moon quiz counts and modes', `MOON_QUIZ.grade===6 && MOON_QUIZ.vocab.length===14 && MOON_QUIZ.mc.length===45 && MOON_QUIZ.matching.items.length===8 && JSON.stringify(MOON_QUIZ.sections)===JSON.stringify(['vocab','matching','mc']) && MOON_QUIZ.mc.every(q=>q.choices.length===4 && new Set(q.choices).size===4 && q.correct>=0 && q.correct<4)`);
+  await evaluate(`switchQuiz('earth-science-moon'); showScreen('mc')`);
+  await check('Moon MC renders four choices', `MOON_QUIZ.mc.every((q,i)=>{mcCurrentQ=i;renderMC();return document.querySelectorAll('#mc-questions input[type=radio]').length===4;})`);
+  await evaluate(`switchQuiz('social-ch2-ancient-egypt')`);
   // Grade 6 Ancient Egypt Study Entry Mode tests
   await check('Ancient Egypt quiz is registered with 38 study items', `SOCIAL_EGYPT_QUIZ.grade===6 && SOCIAL_EGYPT_QUIZ.study.length===38 && SOCIAL_EGYPT_QUIZ.vocab.length===20 && SOCIAL_EGYPT_QUIZ.mc.length===38 && SOCIAL_EGYPT_QUIZ.study.every(x=>x.answer) && JSON.stringify(SOCIAL_EGYPT_QUIZ.sections)===JSON.stringify(['vocab','mc','study'])`);
   await evaluate(`switchQuiz('social-ch2-ancient-egypt'); showScreen('study')`);
